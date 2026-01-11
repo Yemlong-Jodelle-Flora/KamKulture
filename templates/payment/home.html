@@ -1,0 +1,21 @@
+{% extends '../store/base.html' %}
+{% load static %}
+{% block title %} Checkout {% endblock %}
+
+{% block content%}
+<div class="container gradient-custom">
+    <div class="row">
+<div id="payment-form" class="col-12 col-lg-6 mt-4 mb-4 mx-auto">
+    <h4 class="mb-3">Proceed to payment</h4>
+      <hr class="mb-4">
+      <form class="px-4" action="{% url 'payment:orange' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" role="button" id="dr" class="btn  py-2 mb-4 mt-5 fw-bold w-100"><img class="img-fluid image-responsive"  alt="Responsive Image" src="{% static 'new/assets/img/orangemoney.png' %}"></button>
+      </form>
+    
+  </div>
+</div>
+</div>
+
+
+{% endblock %}

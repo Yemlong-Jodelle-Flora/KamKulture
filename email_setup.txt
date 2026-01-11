@@ -1,0 +1,19 @@
+subject = Activate your account
+
+message = render_to_string('account/registration/account_activation.html', {
+    'user': user,
+    'domain': current_site.domain
+})
+
+user.email_user(subject=subject, message=message)
+
+////// in account_activation.html:
+
+{% autoescape off %}
+Hi { {user.username} }
+
+Boring message
+
+https://{{ domain }}
+
+{% endautoescape %}

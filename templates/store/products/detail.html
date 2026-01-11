@@ -1,0 +1,109 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+<div class="container gradient-custom">
+    
+    <main class="pt-5">
+        <br><br><br><br>
+        <div class="row g-3">
+            <br><br><br><br><br><br>
+            <div class="col-md-5 col-lg-5 order-md-first bg-light">
+                <img class="img-fluid mx-auto d-block" width="200px" alt="Product image" src="{{ product.image.url}}">
+            </div>
+            <div class="col-md-7 col-lg-7 ps-md-3 ps-lg-5">
+                <h1 class="mb-0 h4">{{ product.title }}</h1>
+                <!--<p><span class="lead">{{ product.author }}</span> (Author) </p> -->
+                
+                <div class="border">
+                    <div class="col border-bottom">
+                        <div class="row p-3">
+                            <div class="col-6">Price</div>
+                            <div class="col-6 text-end"><span class="h4 fw-bold">XAF {{ product.price }}</span></div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="row p-3">
+                            <div class="col-6">
+                                <label for="select">Qty</label>
+                                <select id="select">
+                                    <option value="">1</option>
+                                    <option value="">2</option>
+                                    <option value="">3</option>
+                                    <option value="">4</option>
+                                    <option value="">5</option>
+                                </select>
+                            </div>
+                            {% if product.in_stock == True %}
+                            <div class="col-6 text-end"> 
+                                <button type="button" id="add-button" value="{{product.id}}" class="btn btn-secondary btn-sm">Add to cart</button>
+                            </div>
+                            {% else %}
+                            <div class="col-6 text-end"> 
+                                <button type="button" class="btn btn-danger btn-sm">Sold out</button>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <p>{{ product.description|slice:":355"}}...</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div class="product-section mt-150 mb-150">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2 text-center">
+                <div class="section-title">	
+                    <h3><span class="orange-text">Recommended</span> Products</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid, fuga quas itaque eveniet beatae optio.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="album py-5 bg-light">
+            <div class="container">
+                <div class="pb-3 h5">Recommended Products</div>
+                <div class="row row-cols-1" row-cols-sm-2 row-cols-md-5 g-3>
+                    {% for j in recc %}
+                    <div class="col-md-3">
+                        
+                        <div class="card shadow-sm style="width: 180%">
+                            <img class="img-fluid image-responsive"  alt="Responsive Image" src="{{ j.image.url }}">
+                            <div class="card-body">
+                                <p class="card-text">
+                                    <a class="text-dark text-decoration-none" href="{{ j.get_absolute_url }}"> {{ j.title }} </a>
+                                </p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">In stock</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).on('click', '#add-button', function (e){
+        e.preventDefault();
+        $.ajax({
+            type: 'POST',
+            url: '{% url "cart:cart_add" %}',
+            data: {
+                productid: $('#add-button').val(),
+                productqty: $('#select option:selected').text(),
+                csrfmiddlewaretoken: "{{csrf_token}}",
+                action: 'post'
+            },
+            success: function (json){
+                document.getElementById("cart-qty").innerHTML = json.qty
+            },
+            error: function (xhr, errmsg, err) {}
+        });
+    })
+</script>
+{% endblock %}

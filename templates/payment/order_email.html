@@ -1,0 +1,18 @@
+{% autoescape off %}
+{% block content %}
+Hi, {{ fname }} {{ lname }}
+Your payment for the following items has been successful 
+{% for item in cart %}
+{% with product=item.product %}
+    
+        {{ product.title }}
+        XAF {{ product.price }}
+        {{item.qty}}
+        
+        
+    
+{% endwith %}
+{% endfor %}
+Total payed: {{total}}
+{% endblock %}
+{% endautoescape %}
